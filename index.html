@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>PAWZONE | Digital Pet Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="logo">🐾 PETSHOPKU</div>
+
+  <nav>
+    <button onclick="keBeranda()">Beranda</button>
+    <button onclick="keToko()">Toko</button>
+    <button onclick="keKeranjang()">🛒 (<span id="cartCount">0</span>)</button>
+  </nav>
+
+  <div class="auth">
+    <span id="userInfo"></span>
+    <button onclick="bukaLogin()">Login</button>
+  </div>
+</header>
+
+<!-- ===== BERANDA ===== -->
+<section id="beranda" class="aktif">
+  <div class="hero">
+    <h1>Pet Shop Digital Modern 🐶🐱</h1>
+    <p>
+      Solusi belanja kebutuhan hewan kesayangan  
+      dari berbagai toko terpercaya, cepat & aman.
+    </p>
+
+    <div class="hero-feature">
+      <div>🛍️ Banyak Toko</div>
+      <div>🦴 Produk Berkualitas</div>
+      <div>⚡ Mudah & Cepat</div>
+      <div>🔐 Aman</div>
+    </div>
+
+    <button class="btn-utama" onclick="keToko()">Mulai Belanja 🚀</button>
+  </div>
+</section>
+
+<!-- ===== TOKO ===== -->
+<section id="toko">
+  <button class="btn-kembali" onclick="keBeranda()">⬅️ Kembali</button>
+  <h2>🏪 Pilih Toko</h2>
+  <div id="listToko" class="grid"></div>
+  
+</section>
+
+<!-- ===== PRODUK ===== -->
+<section id="produk">
+  <button class="btn-kembali" onclick="keToko()">⬅️ Kembali</button>
+  <h2 id="judulToko"></h2>
+
+  <input type="text" id="searchInput" placeholder="Cari produk..." onkeyup="cariProduk()">
+
+  <div id="listProduk" class="grid"></div>
+  
+
+
+</section>
+
+<!-- ===== KERANJANG ===== -->
+<section id="keranjang">
+    <button class="btn-kembali" onclick="keProduk()">⬅️ Kembali</button>
+  <h2>🛒 Keranjang Belanja</h2>
+  <div id="isiKeranjang"></div>
+  <h3>Total: Rp <span id="totalHarga">0</span></h3>
+
+  <button class="btn-utama" onclick="checkout()">Checkout</button>
+
+</section>
+
+<!-- ===== STRUK ===== -->
+<section id="struk">
+  <div class="struk-box">
+    <h2>🧾 STRUK BELANJA</h2>
+    <p class="sub">PAWZONE – Digital Pet Shop</p>
+    <hr>
+
+    <div id="isiStruk"></div>
+
+    <hr>
+    <h3>Total Bayar: Rp <span id="totalStruk"></span></h3>
+    <p class="sub">Terima kasih telah berbelanja 💙</p>
+  </div>
+
+  <button class="btn-utama" onclick="cetakStruk()">Cetak Struk</button>
+  <button class="btn-kembali" onclick="selesai()">Selesai</button>
+</section>
+
+<!-- ===== MODAL DETAIL PRODUK ===== -->
+<div id="detailModal" class="modal">
+  <div class="modal-box">
+    <h3 id="detailNama"></h3>
+
+    <!-- ✅ TAMBAHAN INI (PENTING) -->
+    <img id="detailImg" style="width:100%; border-radius:12px; margin-bottom:10px">
+
+    <p id="detailDesc"></p>
+    <p><b>Harga:</b> Rp <span id="detailHarga"></span></p>
+    <button class="btn-kembali" onclick="tutupDetail()">Tutup</button>
+  </div>
+</div>
+
+<!-- ===== MODAL LOGIN ===== -->
+<div id="loginModal" class="modal">
+  <div class="modal-box">
+    <h3>🔐 Login</h3>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button class="btn-utama" onclick="login()">Masuk</button>
+    <button class="btn-kembali" onclick="tutupLogin()">Batal</button>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
